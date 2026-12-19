@@ -1,0 +1,19 @@
+# Extracted from openfga/agent-skills (Apache-2.0), commit e910d26ccb207ecc96748b9e6af0ab821e4b1c56
+# skills/openfga/references/design-create-on-parent.md, example 2 (correct)
+# See LICENSE in this directory.
+model
+  schema 1.1
+
+type user
+
+type organization
+  relations
+    define admin: [user]
+    define accountant: [user]
+    define can_create_payment: accountant or admin
+
+type payment
+  relations
+    define organization: [organization]
+    define creator: [user]
+    define can_edit: creator or accountant from organization or admin from organization

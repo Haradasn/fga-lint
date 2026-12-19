@@ -1,0 +1,19 @@
+# Extracted from openfga/agent-skills (Apache-2.0), commit e910d26ccb207ecc96748b9e6af0ab821e4b1c56
+# skills/openfga/references/design-hierarchy.md, example 5 (correct)
+# See LICENSE in this directory.
+model
+  schema 1.1
+
+type user
+
+type department
+  relations
+    define head: [user]
+    define can_view: head
+
+type job
+  relations
+    define department: [department]
+    define department_head: head from department
+    define recruiter: [user]
+    define can_view: department_head or recruiter

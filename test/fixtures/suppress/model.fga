@@ -1,0 +1,12 @@
+model
+  schema 1.1
+
+type user
+
+type document
+  relations
+    define viewer: [user]
+    # fga-lint-disable-next-line permission-direct-assignment
+    define can_view: [user] or viewer
+    define can_share: [user] # fga-lint-disable-line
+    define can_edit: [user] # fga-lint-disable-line naming-convention

@@ -1,0 +1,15 @@
+model
+  schema 1.1
+
+type user
+
+type document
+  relations
+    define owner: [user]
+    define editor: [user] or owner
+    define viewer: [user] or editor
+    define blocked: [user]
+    define can_delete: owner
+    define can_edit: editor or can_delete
+    define can_view: viewer or can_edit
+    define can_comment: (viewer but not blocked) or editor

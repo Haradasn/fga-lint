@@ -1,0 +1,21 @@
+model
+  schema 1.1
+
+type user
+
+type role
+  relations
+    define assignee: [user]
+
+type store
+  relations
+    define staff: [user]
+    # custom roles (usersets) and boolean flags (wildcards) are allowed
+    define can_manage: [role#assignee] or staff
+    define can_preview: [user:*]
+
+type product
+  relations
+    define store: [store]
+    define viewer: [user]
+    define can_view: viewer or staff from store

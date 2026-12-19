@@ -1,0 +1,15 @@
+# Extracted from openfga/agent-skills (Apache-2.0), commit e910d26ccb207ecc96748b9e6af0ab821e4b1c56
+# skills/openfga/references/relation-conditions.md, example 1 (unlabeled)
+# See LICENSE in this directory.
+model
+  schema 1.1
+
+type user
+
+type organization
+  relations
+    define admin: [user with non_expired_grant]
+
+condition non_expired_grant(current_time: timestamp, grant_time: timestamp, grant_duration: duration) {
+  current_time < grant_time + grant_duration
+}

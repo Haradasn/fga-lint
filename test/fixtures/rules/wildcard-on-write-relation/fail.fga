@@ -1,0 +1,11 @@
+model
+  schema 1.1
+
+type user
+
+type document
+  relations
+    define editor: [user, user:*]
+    define viewer: [user, user:*] or editor
+    define can_edit: editor
+    define can_view: viewer

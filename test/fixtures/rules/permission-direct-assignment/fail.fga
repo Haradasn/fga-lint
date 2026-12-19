@@ -1,0 +1,13 @@
+model
+  schema 1.1
+
+type user
+
+type store
+  relations
+    define staff: [user]
+
+type product
+  relations
+    define store: [store]
+    define can_view: [user] or staff from store

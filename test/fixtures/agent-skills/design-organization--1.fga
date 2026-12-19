@@ -1,0 +1,19 @@
+# Extracted from openfga/agent-skills (Apache-2.0), commit e910d26ccb207ecc96748b9e6af0ab821e4b1c56
+# skills/openfga/references/design-organization.md, example 1 (unlabeled)
+# See LICENSE in this directory.
+model
+  schema 1.1
+
+type user
+
+type organization
+  relations
+    define member: [user]
+    define admin: [user]
+
+type project
+  relations
+    define organization: [organization]
+    define owner: [user] or admin from organization
+    define editor: [user] or owner
+    define viewer: [user] or editor or member from organization

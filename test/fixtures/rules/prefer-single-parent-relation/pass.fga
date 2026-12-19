@@ -1,0 +1,14 @@
+model
+  schema 1.1
+
+type user
+
+type drive
+  relations
+    define reader: [user]
+
+type folder
+  relations
+    define parent: [drive, folder]
+    define reader: [user] or reader from parent
+    define can_read: reader

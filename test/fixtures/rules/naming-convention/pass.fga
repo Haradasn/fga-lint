@@ -1,0 +1,14 @@
+model
+  schema 1.1
+
+type user
+
+type document
+  relations
+    define parent_folder: [folder]
+    define viewer: [user] or viewer from parent_folder
+    define can_view: viewer
+
+type folder
+  relations
+    define viewer: [user]

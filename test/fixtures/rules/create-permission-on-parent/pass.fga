@@ -1,0 +1,15 @@
+model
+  schema 1.1
+
+type user
+
+type organization
+  relations
+    define accountant: [user]
+    define can_create_payment: accountant
+
+type payment
+  relations
+    define organization: [organization]
+    define creator: [user]
+    define can_edit: creator or accountant from organization

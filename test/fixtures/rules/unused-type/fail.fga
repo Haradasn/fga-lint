@@ -1,0 +1,11 @@
+model
+  schema 1.1
+
+type user
+
+type legacy_group
+
+type document
+  relations
+    define viewer: [user]
+    define can_view: viewer

@@ -1,0 +1,18 @@
+# Extracted from openfga/agent-skills (Apache-2.0), commit e910d26ccb207ecc96748b9e6af0ab821e4b1c56
+# skills/openfga/references/design-create-on-parent.md, example 3 (unlabeled)
+# See LICENSE in this directory.
+model
+  schema 1.1
+
+type user
+
+type store
+  relations
+    define manager: [user]
+    define can_create_product: manager
+
+type product
+  relations
+    define store: [store]
+    define creator: [user]
+    define can_edit: creator or can_create_product from store

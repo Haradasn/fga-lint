@@ -1,0 +1,20 @@
+model
+  schema 1.1
+
+type user
+
+type role
+  relations
+    define can_edit_project: [user:*]
+
+type role_assignment
+  relations
+    define assignee: [user]
+    define role: [role]
+    define can_edit_project: assignee and can_edit_project from role
+
+type document
+  relations
+    define editor: [user]
+    define viewer: [user, user:*] or editor
+    define can_view: viewer

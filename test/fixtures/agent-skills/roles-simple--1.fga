@@ -1,0 +1,18 @@
+# Extracted from openfga/agent-skills (Apache-2.0), commit e910d26ccb207ecc96748b9e6af0ab821e4b1c56
+# skills/openfga/references/roles-simple.md, example 1 (unlabeled)
+# See LICENSE in this directory.
+model
+  schema 1.1
+
+type user
+
+type organization
+  relations
+    define admin: [user]  # Static role
+    define member: [user]  # Static role
+
+type project
+  relations
+    define organization: [organization]
+    define owner: [user]
+    define editor: [user]

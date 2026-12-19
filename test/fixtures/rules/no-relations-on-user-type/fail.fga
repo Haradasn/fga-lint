@@ -1,0 +1,11 @@
+model
+  schema 1.1
+
+type user
+  relations
+    define owns_document: [document]
+
+type document
+  relations
+    define owner: [user]
+    define can_delete: owner

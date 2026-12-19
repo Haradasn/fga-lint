@@ -1,0 +1,18 @@
+# Extracted from openfga/agent-skills (Apache-2.0), commit e910d26ccb207ecc96748b9e6af0ab821e4b1c56
+# skills/openfga/references/design-naming.md, example 1 (incorrect)
+# See LICENSE in this directory.
+model
+  schema 1.1
+
+# Correct
+type user
+type document
+type folder
+type organization
+type team
+type project
+
+# Incorrect
+type Users      # No capitals
+type documents  # Not plural
+type FOLDER     # Not all caps

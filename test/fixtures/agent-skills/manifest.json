@@ -1,0 +1,272 @@
+{
+  "repository": "https://github.com/openfga/agent-skills",
+  "commit": "e910d26ccb207ecc96748b9e6af0ab821e4b1c56",
+  "examples": [
+    {
+      "fixture": "core-relations--2.fga",
+      "source": "skills/openfga/references/core-relations.md",
+      "example": 2,
+      "label": "**Correct (relations on resource type):**",
+      "kind": "correct"
+    },
+    {
+      "fixture": "core-schema-version--2.fga",
+      "source": "skills/openfga/references/core-schema-version.md",
+      "example": 2,
+      "label": "**Correct (explicit schema version):**",
+      "kind": "correct"
+    },
+    {
+      "fixture": "core-separation--1.fga",
+      "source": "skills/openfga/references/core-separation.md",
+      "example": 1,
+      "label": "**Example:**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "core-tuples--1.fga",
+      "source": "skills/openfga/references/core-tuples.md",
+      "example": 1,
+      "label": "**Model defines possibilities:**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "core-types--1.fga",
+      "source": "skills/openfga/references/core-types.md",
+      "example": 1,
+      "label": "**Incorrect (missing types):**",
+      "kind": "incorrect"
+    },
+    {
+      "fixture": "core-types--2.fga",
+      "source": "skills/openfga/references/core-types.md",
+      "example": 2,
+      "label": "**Correct (comprehensive types):**",
+      "kind": "correct"
+    },
+    {
+      "fixture": "design-create-on-parent--1.fga",
+      "source": "skills/openfga/references/design-create-on-parent.md",
+      "example": 1,
+      "label": "**Incorrect (create on the leaf object):**",
+      "kind": "incorrect"
+    },
+    {
+      "fixture": "design-create-on-parent--2.fga",
+      "source": "skills/openfga/references/design-create-on-parent.md",
+      "example": 2,
+      "label": "**Correct (create on the parent object):**",
+      "kind": "correct"
+    },
+    {
+      "fixture": "design-create-on-parent--3.fga",
+      "source": "skills/openfga/references/design-create-on-parent.md",
+      "example": 3,
+      "label": "**Another example with nested resources:**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "design-hierarchy--1.fga",
+      "source": "skills/openfga/references/design-hierarchy.md",
+      "example": 1,
+      "label": "**Example (folder hierarchy):**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "design-hierarchy--4.fga",
+      "source": "skills/openfga/references/design-hierarchy.md",
+      "example": 4,
+      "label": "**Incorrect (parent role forgotten on child types):**",
+      "kind": "incorrect"
+    },
+    {
+      "fixture": "design-hierarchy--5.fga",
+      "source": "skills/openfga/references/design-hierarchy.md",
+      "example": 5,
+      "label": "**Correct (chain the parent role down):**",
+      "kind": "correct"
+    },
+    {
+      "fixture": "design-hierarchy--8.fga",
+      "source": "skills/openfga/references/design-hierarchy.md",
+      "example": 8,
+      "label": "The same pattern works for other permissions when the semantics match:",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "design-hierarchy--9.fga",
+      "source": "skills/openfga/references/design-hierarchy.md",
+      "example": 9,
+      "label": "When a parent type defines an `owner` or similar role, include it in the child type's role hierarchy so it cascades automatically:",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "design-naming--1.fga",
+      "source": "skills/openfga/references/design-naming.md",
+      "example": 1,
+      "label": "**Types - use singular nouns in lowercase:**",
+      "kind": "incorrect"
+    },
+    {
+      "fixture": "design-organization--1.fga",
+      "source": "skills/openfga/references/design-organization.md",
+      "example": 1,
+      "label": "When there is only one resource type directly under the parent, a direct `organization` relation is fine:",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "design-organization--2.fga",
+      "source": "skills/openfga/references/design-organization.md",
+      "example": 2,
+      "label": "When child types exist below the top-level type, chain the parent roles down — don't add a direct `organization` relation on every child.",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "design-organization--5.fga",
+      "source": "skills/openfga/references/design-organization.md",
+      "example": 5,
+      "label": "**Multi-tenant isolation:**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "design-permissions--1.fga",
+      "source": "skills/openfga/references/design-permissions.md",
+      "example": 1,
+      "label": "**Incorrect (checking relations directly):**",
+      "kind": "incorrect"
+    },
+    {
+      "fixture": "design-permissions--2.fga",
+      "source": "skills/openfga/references/design-permissions.md",
+      "example": 2,
+      "label": "**Correct (explicit permissions):**",
+      "kind": "correct"
+    },
+    {
+      "fixture": "design-permissions--8.fga",
+      "source": "skills/openfga/references/design-permissions.md",
+      "example": 8,
+      "label": "Example:",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "optimize-simplify--1.fga",
+      "source": "skills/openfga/references/optimize-simplify.md",
+      "example": 1,
+      "label": "**Incorrect (unused relations):**",
+      "kind": "incorrect"
+    },
+    {
+      "fixture": "optimize-simplify--2.fga",
+      "source": "skills/openfga/references/optimize-simplify.md",
+      "example": 2,
+      "label": "**Correct (minimal model):**",
+      "kind": "correct"
+    },
+    {
+      "fixture": "relation-concentric--1.fga",
+      "source": "skills/openfga/references/relation-concentric.md",
+      "example": 1,
+      "label": "**Incorrect (redundant tuples required):**",
+      "kind": "incorrect"
+    },
+    {
+      "fixture": "relation-concentric--2.fga",
+      "source": "skills/openfga/references/relation-concentric.md",
+      "example": 2,
+      "label": "**Correct (editors inherit viewer access):**",
+      "kind": "correct"
+    },
+    {
+      "fixture": "relation-concentric--3.fga",
+      "source": "skills/openfga/references/relation-concentric.md",
+      "example": 3,
+      "label": "**Typical hierarchy:**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "relation-conditions--1.fga",
+      "source": "skills/openfga/references/relation-conditions.md",
+      "example": 1,
+      "label": "**Example (time-based access):**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "relation-direct--1.fga",
+      "source": "skills/openfga/references/relation-direct.md",
+      "example": 1,
+      "label": "**Example:**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "relation-indirect--1.fga",
+      "source": "skills/openfga/references/relation-indirect.md",
+      "example": 1,
+      "label": "**Incorrect (requires tuples on every document):**",
+      "kind": "incorrect"
+    },
+    {
+      "fixture": "relation-indirect--2.fga",
+      "source": "skills/openfga/references/relation-indirect.md",
+      "example": 2,
+      "label": "**Correct (inherit from parent folder):**",
+      "kind": "correct"
+    },
+    {
+      "fixture": "relation-indirect--3.fga",
+      "source": "skills/openfga/references/relation-indirect.md",
+      "example": 3,
+      "label": "When child types do need that role, define a local computed relation that chains up through the parent:",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "relation-usersets--1.fga",
+      "source": "skills/openfga/references/relation-usersets.md",
+      "example": 1,
+      "label": "**Example (team-based access):**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "relation-wildcards-as-booleans--1.fga",
+      "source": "skills/openfga/references/relation-wildcards-as-booleans.md",
+      "example": 1,
+      "label": "**Example (feature entitlements):**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "relation-wildcards--1.fga",
+      "source": "skills/openfga/references/relation-wildcards.md",
+      "example": 1,
+      "label": "**Example (public documents):**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "relation-wildcards--2.fga",
+      "source": "skills/openfga/references/relation-wildcards.md",
+      "example": 2,
+      "label": "**Incorrect usage (avoid):**",
+      "kind": "incorrect"
+    },
+    {
+      "fixture": "roles-assignments--1.fga",
+      "source": "skills/openfga/references/roles-assignments.md",
+      "example": 1,
+      "label": "**Model:**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "roles-simple--1.fga",
+      "source": "skills/openfga/references/roles-simple.md",
+      "example": 1,
+      "label": "**Model:**",
+      "kind": "unlabeled"
+    },
+    {
+      "fixture": "roles-static-combo--1.fga",
+      "source": "skills/openfga/references/roles-static-combo.md",
+      "example": 1,
+      "label": "**Model:**",
+      "kind": "unlabeled"
+    }
+  ]
+}
