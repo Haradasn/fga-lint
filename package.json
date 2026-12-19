@@ -1,0 +1,55 @@
+{
+  "name": "fga-lint",
+  "version": "0.1.0",
+  "description": "Linter for OpenFGA authorization models: checks modeling best practices that `fga model validate` does not.",
+  "keywords": [
+    "openfga",
+    "fga",
+    "authorization",
+    "rebac",
+    "zanzibar",
+    "lint",
+    "linter"
+  ],
+  "license": "MIT",
+  "author": "Shinya Harada",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Haradasn/fga-lint.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "fga-lint": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "docs": "npm run build && node scripts/gen-rule-docs.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@openfga/syntax-transformer": "0.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
