@@ -1,0 +1,34 @@
+model
+  schema 1.1
+
+type user
+  relations
+    define owns_document: [document]
+
+type team
+  relations
+    define member: [user]
+
+type drive
+  relations
+    define viewer: [user]
+
+type folder
+  relations
+    define drive: [drive]
+    define parent_folder: [folder]
+    define editor: [user]
+    define viewer: [user] or editor or viewer from parent_folder or viewer from drive
+
+type document
+  relations
+    define parent: [folder, drive]
+    define owner: [user]
+    define editor: [user, user:*] or owner or editor from parent
+    define viewer: [user, team#member] or editor or viewer from parent
+    define org_viewer: viewer from parent
+    define can_view: [user] or viewer or editor
+    define can_edit: editor
+    define can_create: owner
+
+type AuditLog
